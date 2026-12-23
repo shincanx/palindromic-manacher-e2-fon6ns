@@ -65,7 +65,6 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const inputDir: string = process.env.MAKEFUN_INPUT_DIR ?? "/input";
-const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 // Radius buffers shared across lines; grown on demand in ensureCapacity.
 // A code buffer caches char codes so expansion compares plain numbers.
@@ -156,9 +155,9 @@ function main(): void {
     answers[i] = String(longestPalindrome(line));
   }
 
-  mkdirSync(outputDir, { recursive: true });
+  mkdirSync(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", { recursive: true });
   const out: string = answers.length === 0 ? "" : answers.join("\n") + "\n";
-  writeFileSync(join(outputDir, id + ".out"), out, "latin1");
+  writeFileSync(join(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", id + ".out"), out, "latin1");
 }
 
 main();
